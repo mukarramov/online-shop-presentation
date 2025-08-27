@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Online Shop API Presentation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/theme/black.css" id="theme">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- Custom Design Overhaul (Compact Version) --- */
+
+    :root {
+      --color-primary: #6a11cb;
+      --color-secondary: #2575fc;
+      --color-background: #10111A;
+      --color-surface: #1d1e2c;
+      --color-text: #e0e0e0;
+      --color-heading: #ffffff;
+      --color-icon: #2575fc;
+      --font-main: 'Poppins', sans-serif;
+      --r-main-font-size: 36px;
+    }
+
+    body {
+      background: var(--color-background);
+      background: linear-gradient(-45deg, #10111A, #1d1e2c, #10111A);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .reveal {
+      font-family: var(--font-main);
+      color: var(--color-text);
+    }
+
+    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: var(--font-main);
+      font-weight: 700;
+      color: var(--color-heading);
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 15px rgba(37, 117, 252, 0.2);
+    }
+    
+    .reveal h1 { font-size: 2.8em; }
+    .reveal h2 { font-size: 2.2em; }
+
+    .reveal p { font-weight: 400; color: #b0b0c0; }
+    .reveal a { color: var(--color-secondary); transition: color 0.3s ease; }
+    .reveal a:hover { color: var(--color-primary); }
+
+    /* --- Custom Slide Elements --- */
+    .reveal section { padding: 20px; }
+    .reveal section img { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+    .reveal .slide-number { color: var(--color-secondary); opacity: 0.7; }
+    .reveal .progress { background: rgba(255, 255, 255, 0.2); color: var(--color-secondary); }
+
+    /* --- Custom Animated Fragment --- */
+    .fragment.slide-in-up { opacity: 0; transform: translateY(25px); transition: all 0.5s ease-out; }
+    .fragment.slide-in-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* --- Card Layout for Features & Tech Stack --- */
+    .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-top: 40px; }
+    .card { background: var(--color-surface); padding: 20px; border-radius: 15px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 8px 30px rgba(37, 117, 252, 0.3); }
+    .card i { font-size: 2.0em; color: var(--color-icon); margin-right: 15px; vertical-align: middle; }
+    .card .card-content { display: inline-block; vertical-align: middle; }
+    .card .card-content strong { color: #fff; font-size: 1.0em; }
+    .card .card-content p, .card .card-content span { margin: 4px 0 0; color: #b0b0c0; font-size: 0.85em; }
+
+    /* --- Architecture Diagram --- */
+    .architecture-diagram { display: flex; justify-content: center; align-items: center; margin-top: 40px; position: relative; min-height: 350px; }
+    .arch-layer { border-radius: 50%; position: absolute; display: flex; justify-content: center; align-items: center; font-weight: 600; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); border: 2px solid; transition: all 0.5s ease; }
+    .arch-layer-4 { width: 340px; height: 340px; background: rgba(106, 17, 203, 0.2); border-color: rgba(106, 17, 203, 0.6); }
+    .arch-layer-3 { width: 250px; height: 250px; background: rgba(106, 17, 203, 0.3); border-color: rgba(106, 17, 203, 0.8); }
+    .arch-layer-2 { width: 170px; height: 170px; background: rgba(37, 117, 252, 0.3); border-color: rgba(37, 117, 252, 0.8); }
+    .arch-layer-1 { width: 90px; height: 90px; background: rgba(37, 117, 252, 0.4); border-color: rgba(37, 117, 252, 1); font-size: 0.7em; }
+
+    /* --- Generic List Styling --- */
+    .reveal ul.styled-list { list-style: none; padding-left: 0; margin-top: 30px; }
+    .reveal ul.styled-list li { background: rgba(29, 30, 44, 0.7); border-left: 4px solid var(--color-secondary); padding: 12px 20px; margin-bottom: 12px; border-radius: 0 8px 8px 0; text-align: left; display: flex; align-items: center; gap: 15px; }
+    .reveal ul.styled-list li i { color: var(--color-secondary); font-size: 1.4em; }
+    .reveal ul.styled-list li strong { color: #fff; }
+    
+    /* --- Code Block Styling --- */
+    .code-block { margin-top: 20px; text-align: left; background: #1a1a2e; padding: 15px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); font-family: 'Courier New', Courier, monospace; font-size: 0.75em; }
+    .code-block pre { margin: 0; color: #e0e0e0; white-space: pre-wrap; word-wrap: break-word; }
+    .code-block code .keyword { color: #82aaff; }
+    .code-block code .string { color: #c3e88d; }
+    .code-block code .method { color: #ffc782; }
+    .code-block code .comment { color: #637777; font-style: italic; }
+
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <section data-transition="zoom">
+      <div style="margin-top: -30px;">
+          <h1 style="font-size: 3.0em;">Online Shop API</h1>
+          <p style="font-size: 1.0em; color: #fff; margin-top: -15px;">A Secure and Scalable E-commerce Backend</p>
+          <div style="margin-top: 40px;" class="fragment">
+            <i class="fas fa-store fa-4x" style="color: var(--color-primary); text-shadow: 0 0 20px var(--color-primary);"></i>
+            <i class="fas fa-server fa-4x" style="color: var(--color-secondary); margin-left: 60px; text-shadow: 0 0 20px var(--color-secondary);"></i>
+          </div>
+      </div>
+    </section>
+    
+    <section>
+      <h3>The E-commerce Challenge</h3>
+      <p>Many online platforms struggle with critical issues that this project is designed to solve.</p>
+      <ul class="styled-list" style="margin-top: 40px;">
+        <li class="fragment slide-in-up"><i class="fas fa-server"></i> <div><strong>Scalability Issues:</strong> Legacy systems often crash during peak traffic events like sales.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-shield-virus"></i> <div><strong>Security Risks:</strong> Protecting sensitive user data from ever-evolving threats is paramount.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-code-branch"></i> <div><strong>Difficult Maintenance:</strong> Tightly-coupled codebases make updates slow and bug-prone.</div></li>
+      </ul>
+    </section>
+    
+    <section>
+      <h3>Project Overview</h3>
+      <p style="max-width: 800px; margin: 20px auto;">A complete and safe system behind an online store that works fast and can handle more users as the store grows.</p>
+      <ul class="styled-list" style="margin-top: 40px;">
+        <li class="fragment slide-in-up">Handles all server-side logic from user management to order processing.</li>
+        <li class="fragment slide-in-up">Built with a modern, <strong>scalable architecture</strong> for high performance.</li>
+        <li class="fragment slide-in-up">Designed to provide a seamless and secure experience for end-users.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Key Features</h3>
+      <div class="card-grid">
+        <div class="card fragment slide-in-up">
+          <i class="fas fa-user-shield"></i>
+          <div class="card-content"><strong>User Management</strong><p>Secure registration & JWT-based authentication.</p></div>
+        </div>
+        <div class="card fragment slide-in-up" data-fragment-index="1">
+          <i class="fas fa-shopping-cart"></i>
+          <div class="card-content"><strong>Shopping Cart</strong><p>Persistent, personal carts linked to each user.</p></div>
+        </div>
+        <div class="card fragment slide-in-up" data-fragment-index="2">
+          <i class="fas fa-box"></i>
+          <div class="card-content"><strong>Order System</strong><p>Convert carts to orders and view history.</p></div>
+        </div>
+        <div class="card fragment slide-in-up" data-fragment-index="3">
+          <i class="fas fa-tags"></i>
+          <div class="card-content"><strong>Product & Catalog</strong><p>Organize and manage products by category.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Powerful & Flexible Search</h3>
+      <p>Find products instantly by name or category using a single, efficient endpoint.</p>
+      <ul class="styled-list">
+        <li class="fragment slide-in-up">
+          <i class="fas fa-link"></i>
+          <div><strong>API Endpoint:</strong> <code>GET /api/products/search?term={searchText}</code></div>
+        </li>
+        <li class="fragment slide-in-up">
+          <i class="fas fa-cogs"></i>
+          <div><strong>Core Logic:</strong> Utilizes <code>EF.Functions.Like</code> for efficient pattern matching directly in the database.</div>
+        </li>
+        <li class="fragment slide-in-up">
+            <i class="fas fa-search-plus"></i>
+            <div><strong>Functionality:</strong> Matches the search term against both product names and their category names.</div>
+        </li>
+      </ul>
+      <div class="code-block fragment" data-fragment-index="3">
+        <pre><code><span class="comment">// Example EF Core LINQ Query</span>
+<span class="keyword">var</span> searchTerm = <span class="string">$"%{term}%"</span>;
+<span class="keyword">var</span> products = <span class="keyword">await</span> _context.Products
+    .<span class="method">Include</span>(p => p.Category)
+    .<span class="method">Where</span>(p => EF.Functions.<span class="method">Like</span>(p.Name, searchTerm) ||
+                EF.Functions.<span class="method">Like</span>(p.Category.Name, searchTerm))
+    .<span class="method">ToListAsync</span>();</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <h3>Technology Stack</h3>
+      <div class="card-grid">
+        <div class="card fragment slide-in-up">
+          <i class="fas fa-laptop-code"></i>
+          <div class="card-content"><strong>Backend Framework</strong><span>ASP.NET Core Web API</span></div>
+        </div>
+        <div class="card fragment slide-in-up" data-fragment-index="1">
+          <i class="fas fa-database"></i>
+          <div class="card-content"><strong>Database & ORM</strong><span>PostgreSQL & Entity Framework Core</span></div>
+        </div>
+        <div class="card fragment slide-in-up" data-fragment-index="2">
+          <i class="fas fa-key"></i>
+          <div class="card-content"><strong>Authentication</strong><span>JWT & BCrypt.Net-Next</span></div>
+        </div>
+        <div class="card fragment slide-in-up" data-fragment-index="3">
+          <i class="fas fa-cogs"></i>
+          <div class="card-content"><strong>Helper Libraries</strong><span>AutoMapper & Serilog</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Orchestration & Observability</h3>
+      <p>Leveraging <strong>.NET Aspire</strong> for simplified multi-service management and robust monitoring.</p>
+      <ul class="styled-list">
+        <li class="fragment slide-in-up"><i class="fas fa-sitemap"></i> <div><strong>AppHost Orchestration:</strong> Simplifies running and managing the API, database, and other services.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-tachometer-alt"></i> <div><strong>Integrated Dashboard:</strong> Centralized view of service logs, traces, and performance metrics.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-wave-square"></i> <div><strong>Built-in Telemetry:</strong> Automatically collects traces and metrics for deep observability.</div></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Clean Architecture</h3>
+      <p>Separating concerns for better maintainability and testability.</p>
+      <div class="architecture-diagram">
+        <div class="arch-layer arch-layer-4 fragment" data-fragment-index="4"><span style="margin-bottom: 270px;">Infrastructure</span></div>
+        <div class="arch-layer arch-layer-3 fragment" data-fragment-index="3"><span style="margin-bottom: 200px;">Domain</span></div>
+        <div class="arch-layer arch-layer-2 fragment" data-fragment-index="2"><span style="margin-bottom: 120px;">Application</span></div>
+        <div class="arch-layer arch-layer-1 fragment" data-fragment-index="1"><span>API</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Security First</h3>
+      <p>A multi-layered approach to protect data and user access.</p>
+      <ul class="styled-list">
+        <li class="fragment slide-in-up"><i class="fas fa-lock"></i> <div><strong>JWT Authentication:</strong> Secure token-based access for all protected routes.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-shield-alt"></i> <div><strong>Password Hashing:</strong> BCrypt.Net-Next hashes passwords to prevent plaintext storage.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-user-lock"></i> <div><strong>Role-Based Access Control:</strong> Fine-grained permissions for Admins and Users.</div></li>
+      </ul>
+    </section>
+
+    <section>
+      <h3>Testing & Data Validation</h3>
+      <p>Ensuring the integrity and reliability of our application.</p>
+      <ul class="styled-list" style="margin-top: 20px;">
+        <li class="fragment slide-in-up"><i class="fas fa-vial"></i> <div><strong>Unit Testing:</strong> Robust unit tests for core business logic using <strong>Moq</strong> to simulate dependencies.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-check-double"></i> <div><strong>Data Validation:</strong> Rigorous validation of all incoming data to maintain database integrity.</div></li>
+      </ul>
+    </section>
+
+    <section data-transition="zoom-out">
+      <h3>Conclusion & Future</h3>
+      <p>The <strong>Online Shop API</strong> is a solid foundation for a scalable e-commerce platform.</p>
+      <h3 style="margin-top: 40px;">Roadmap</h3>
+      <ul class="styled-list">
+        <li class="fragment slide-in-up"><i class="fas fa-credit-card"></i> <div><strong>Integrate Payment Gateway:</strong> Add secure online payment processing.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-cloud-upload-alt"></i> <div><strong>Deploy to Cloud:</strong> Move the API to Azure or AWS for global access.</div></li>
+        <li class="fragment slide-in-up"><i class="fas fa-shipping-fast"></i> <div><strong>Real-time Tracking:</strong> Implement live order updates and notifications.</div></li>
+      </ul>
+    </section>
+  
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.4.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    center: true,
+    progress: true,
+    slideNumber: 'c/t',
+    transition: 'slide', 
+    backgroundTransition: 'fade',
+    embedded: false
+  });
+</script>
+</body>
+</html>
